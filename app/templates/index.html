@@ -1393,6 +1393,156 @@
     color: #0369a1;
     border: 2px solid #38bdf8;
   }
+
+  /* Story & Poem Book Club Reader */
+  .book-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .book-tab-btn {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 14px;
+    min-height: 42px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .book-tab-btn.active {
+    background: #7c3aed;
+    border-color: #6d28d9;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(124, 58, 237, 0.28);
+  }
+
+  .book-panel {
+    display: none;
+    animation: fadeIn 0.2s ease-in;
+  }
+
+  .book-panel.active {
+    display: block;
+  }
+
+  .story-reader-card {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-left: 6px solid #f59e0b;
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: #1e293b;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .story-reader-card.fable-theme {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: #16a34a;
+  }
+
+  .story-reader-card.poem-theme {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+    border-left-color: #9333ea;
+  }
+
+  .story-reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed rgba(0, 0, 0, 0.1);
+  }
+
+  .story-reader-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .story-reader-author {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .story-reader-card p {
+    margin: 0 0 10px 0;
+  }
+
+  .story-reader-card p:last-of-type {
+    margin-bottom: 4px;
+  }
+
+  .vocab-hl {
+    background: #fef08a;
+    color: #854d0e;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  .rhyme-hl {
+    display: inline-block;
+    border: 2px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .poem-stanzas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 6px 0 8px 0;
+  }
+
+  .poem-stanza {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1.5px solid #e9d5ff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 600;
+    line-height: 1.75;
+  }
+
+  .story-pdf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 2px solid #a855f7;
+    color: #6b21a8;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+    transition: transform 0.15s;
+  }
+
+  .story-pdf-pill:active {
+    transform: scale(0.96);
+  }
 </style>
 </head>
 <body>
@@ -1427,7 +1577,7 @@
     </p>
     <div class="celebration-emojis">🌟 🏆 ⭐ 🌸 🐶</div>
     <div class="celebration-score-pill">
-      ⭐ Score: <span id="celebration-score-pts">75</span> / <span id="celebration-score-total">75</span> pts (100% Complete!)
+      ⭐ Score: <span id="celebration-score-pts">91</span> / <span id="celebration-score-total">91</span> pts (100% Complete!)
     </div>
     <p class="celebration-exam-date">
       Ready for Wednesday, December 2nd with Miss Vane & Miss Ani!
@@ -1435,6 +1585,9 @@
     <div class="celebration-actions">
       <a href="/static/Repaso_Ingles_Sofia_3er_Grado.pdf?v=2" target="_blank" class="btn-celebration-action btn-celebration-pdf">
         🖨️ Download Review Booklet PDF
+      </a>
+      <a href="/static/Stories_and_Poems_3rd_Grade.pdf?v=1" target="_blank" class="btn-celebration-action btn-celebration-remix">
+        📖 Download Stories & Poems PDF
       </a>
       <button class="btn-celebration-action btn-celebration-close" onclick="closeCelebrationModal()">
         🎉 Keep Reviewing!
@@ -1500,8 +1653,12 @@
       <span>🏃 4. Continuous</span>
     </button>
     <button class="tab-btn" onclick="switchStage(5)">
+      <img src="/static/dandy_assets/brightney.png?v=2" alt="Brightney">
+      <span>📖 5. Stories</span>
+    </button>
+    <button class="tab-btn" onclick="switchStage(6)">
       <img src="/static/dandy_assets/boxten.png?v=2" alt="Boxten">
-      <span>⭐ 5. Challenge</span>
+      <span>⭐ 6. Challenge</span>
     </button>
   </nav>
 
@@ -1684,8 +1841,177 @@
     </div>
   </section>
 
-  <!-- STAGE 5 -->
+  <!-- STAGE 5: STORIES & POEMS BOOK CLUB -->
   <section class="stage-view" id="stage-5">
+    <div class="rule-pill" style="background:#f3e8ff; border-color:#a855f7; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>📖 <strong>Story Time with Brightney:</strong> Explore all 7 class stories &amp; poems, listen aloud, and practice comprehension &amp; rhymes!</span>
+      <a href="/static/Stories_and_Poems_3rd_Grade.pdf?v=1" target="_blank" class="story-pdf-pill" style="margin-top:0;">
+        📄 Open Book Pages PDF
+      </a>
+    </div>
+
+    <!-- Act 1: Timmy's Family & New Friends at School -->
+    <div class="card">
+      <div class="card-banner">
+        <span class="card-badge" style="background:#f59e0b;">1</span>
+        <h2 class="card-title">Family &amp; School Stories</h2>
+        <span class="card-hint">Pick a story tab, listen, then answer!</span>
+      </div>
+
+      <div class="book-tabs" data-group="family-school">
+        <button class="book-tab-btn active" onclick="switchBookPanel('family-school', 'panel-timmy', this)">👨‍👩‍👧‍👦 Timmy's Family</button>
+        <button class="book-tab-btn" onclick="switchBookPanel('family-school', 'panel-friends', this)">🏫 New Friends at School</button>
+      </div>
+
+      <div class="book-panel active" id="panel-timmy">
+        <div class="story-reader-card">
+          <div class="story-reader-header">
+            <h3 class="story-reader-title">🛏️ Timmy's Family</h3>
+            <span class="story-reader-author">Story Guide • Key Words</span>
+          </div>
+          <p>Timmy is staying at his <span class="vocab-hl">aunt</span> and <span class="vocab-hl">uncle's</span> house together with Grandma because his parents, brother, and sister are away on <span class="vocab-hl">vacation</span>. At <span class="vocab-hl">bedtime</span>, Timmy wears his favorite <span class="vocab-hl">pajamas</span> and cuddles his toy tiger in bed, but he feels sad and cannot <span class="vocab-hl">sleep</span> because he misses his family.</p>
+          <p>Everyone tries to help! Grandma brings him some warm milk, Aunt Emma plays gentle music on her guitar, and his <span class="vocab-hl">cousin</span> suggests taking a bath, yet Timmy still cannot fall asleep.</p>
+          <p>Finally, Uncle Bob has a wonderful idea: he draws smiling family faces on Timmy's <span class="vocab-hl">fingers</span> for Mom, Dad, sister, and brother. Timmy smiles, feels comforted, closes his eyes, and sleeps peacefully!</p>
+          <div style="text-align:right;">
+            <button class="btn-listen-story" onclick="speakPrompt(this, 'Timmy is staying at his aunt and uncle house with Grandma while his parents, brother, and sister are on vacation. At bedtime, he wears his favorite pajamas and holds his toy tiger, but he misses his family and cannot sleep. Grandma offers warm milk, Aunt Emma plays soft music, and his cousin suggests a bath, but nothing works. Finally, Uncle Bob draws family faces on Timmy fingers for Mom, Dad, sister, and brother. Timmy feels happy and falls asleep peacefully.')">🎧 Listen to Story Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-panel" id="panel-friends">
+        <div class="story-reader-card">
+          <div class="story-reader-header">
+            <h3 class="story-reader-title">🍱 New Friends at School (Day 3 &amp; Day 4)</h3>
+            <span class="story-reader-author">Story Guide • Key Words</span>
+          </div>
+          <p><strong>Day 3:</strong> Lunch break is full of surprises because the <span class="vocab-hl">classmates</span> come from different countries! Chen brings tasty <span class="vocab-hl">fried rice</span> because her mom is from <span class="vocab-hl">China</span>, and Ivan is from <span class="vocab-hl">Russia</span> and brings delicious Russian snacks. After eating lunch, the kids run to the <span class="vocab-hl">playground</span> to play <span class="vocab-hl">hide-and-seek</span>.</p>
+          <p><strong>Day 4:</strong> Everyone celebrates Mateo's <span class="vocab-hl">birthday party</span> at his house! The children dress up in nice clothes and enjoy birthday cake together. Even though it is normal to miss old friends, making new friends at school is wonderful too!</p>
+          <div style="text-align:right;">
+            <button class="btn-listen-story" onclick="speakPrompt(this, 'Day 3: Lunch break is exciting because classmates come from different countries. Chen brings fried rice because her mom is from China, and Ivan from Russia brings delicious Russian snacks. After lunch, they go to the playground and play hide-and-seek. Day 4: Everyone goes to Mateo birthday party at his house. They wear nice clothes and eat cake. School is great for learning new things and making new friends!')">🎧 Listen to Story Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="container-s5-family-school" class="item-list"></div>
+    </div>
+
+    <!-- Act 2: The Hare with Many Friends -->
+    <div class="card">
+      <div class="card-banner">
+        <span class="card-badge" style="background:#16a34a;">2</span>
+        <h2 class="card-title">Aesop's Fable: The Hare with Many Friends</h2>
+        <span class="card-hint">Who is a true friend when danger arrives?</span>
+      </div>
+
+      <div class="story-reader-card fable-theme">
+        <div class="story-reader-header">
+          <h3 class="story-reader-title">🐇 Henrietta the Hare</h3>
+          <span class="story-reader-author">Fable Guide • Animal Vocabulary</span>
+        </div>
+        <p>Henrietta is a friendly <span class="vocab-hl">hare</span> who believes all the farm animals are her best friends. Suddenly, hunting <span class="vocab-hl">hounds</span> start chasing her across the field, and she desperately needs help!</p>
+        <p>She runs to four big animals, one after another, but every single one makes an excuse: the <span class="vocab-hl">horse</span> says he is too busy working on the farm; the <span class="vocab-hl">goat</span> says it is lunchtime; the <span class="vocab-hl">ram</span> is scared of the hounds too and dashes away; and the <span class="vocab-hl">calf</span> says he is too young to help.</p>
+        <p>Just as the hounds get very close, Henrietta spots a tiny <span class="vocab-hl">chipmunk</span>! The chipmunk quickly invites her down inside its <span class="vocab-hl">hole</span>, saving her from the hounds. Henrietta realizes the little chipmunk is a truly loyal friend!</p>
+        <div style="text-align:right;">
+          <button class="btn-listen-story" onclick="speakPrompt(this, 'Henrietta is a popular hare who thinks all the farm animals are her good friends. When hunting hounds chase her, she asks for help. The horse is busy working on the farm. The goat says it is lunchtime. The ram is scared of the hounds and runs away. The calf says he is very young and cannot help. Suddenly, a little chipmunk invites Henrietta inside its hole for a lucky escape. The chipmunk is a true friend!')">🎧 Listen to Fable Guide</button>
+        </div>
+      </div>
+
+      <div id="container-s5-hare" class="item-list"></div>
+    </div>
+
+    <!-- Act 3: Nature Poem Corner -->
+    <div class="card">
+      <div class="card-banner">
+        <span class="card-badge" style="background:#9333ea;">3</span>
+        <h2 class="card-title">Nature Poem Corner (4 Class Poems)</h2>
+        <span class="card-hint">Tap each poem tab to review ideas &amp; rhyming words!</span>
+      </div>
+
+      <div class="book-tabs" data-group="poems">
+        <button class="book-tab-btn active" onclick="switchBookPanel('poems', 'panel-bee', this)">🐝 Mrs. Bee</button>
+        <button class="book-tab-btn" onclick="switchBookPanel('poems', 'panel-cows', this)">🐮 Cows Can't Dance</button>
+        <button class="book-tab-btn" onclick="switchBookPanel('poems', 'panel-trees', this)">🌳 Five Tall Trees</button>
+        <button class="book-tab-btn" onclick="switchBookPanel('poems', 'panel-seed', this)">🌱 All I Need</button>
+      </div>
+
+      <div class="book-panel active" id="panel-bee">
+        <div class="story-reader-card poem-theme">
+          <div class="story-reader-header">
+            <h3 class="story-reader-title">🐝 Mrs. Bee</h3>
+            <span class="story-reader-author">Poem Guide • Rhymes &amp; Meaning</span>
+          </div>
+          <p>In this playful question-and-answer poem, we ask Mrs. Bee what she is busy doing. First, she collects sweet <span class="vocab-hl">nectar</span> from flowers to make <span class="vocab-hl">honey</span>. She stores all her honey safely inside her <span class="vocab-hl">hive</span> up in a tall tree—and warns that she will <span class="vocab-hl">sting</span> if anyone tries to take it!</p>
+          <p><strong>Key Rhyming Words:</strong> <span class="rhyme-hl">Bee</span> • <span class="rhyme-hl">me</span> • <span class="rhyme-hl">tree</span> • <span class="rhyme-hl">see</span></p>
+          <div style="text-align:right;">
+            <button class="btn-listen-story" onclick="speakPrompt(this, 'Mrs. Bee collects nectar from flowers to make honey. She keeps her honey in her hive up in the tree. If you try to take her honey, she will sting you! Rhyming words: bee, me, tree, see.')">🎧 Listen to Poem Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-panel" id="panel-cows">
+        <div class="story-reader-card poem-theme">
+          <div class="story-reader-header">
+            <h3 class="story-reader-title">🐮 Cows Can't Dance</h3>
+            <span class="story-reader-author">Poem Guide • Can / Can't &amp; Rhymes</span>
+          </div>
+          <p>This humorous poem explains all the abilities cows have: cows <strong>can</strong> <span class="vocab-hl">walk</span>, <span class="vocab-hl">prance</span>, <span class="vocab-hl">run</span>, <span class="vocab-hl">moo</span>, munch on <span class="vocab-hl">plants</span>, and give us fresh <span class="vocab-hl">milk</span>. However, even if you meet a cow by chance, never ask it to dance—because cows <strong>can't</strong> <span class="vocab-hl">dance</span>!</p>
+          <p><strong>Key Rhyming Words:</strong> <span class="rhyme-hl">chance</span> • <span class="rhyme-hl">dance</span> • <span class="rhyme-hl">prance</span> • <span class="rhyme-hl">plants</span></p>
+          <div style="text-align:right;">
+            <button class="btn-listen-story" onclick="speakPrompt(this, 'Cows can walk, prance, run, moo, munch on plants, and give milk. But cows cannot dance! Rhyming words: chance, dance, prance, plants.')">🎧 Listen to Poem Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-panel" id="panel-trees">
+        <div class="story-reader-card poem-theme">
+          <div class="story-reader-header">
+            <h3 class="story-reader-title">🌳 Five Tall Trees</h3>
+            <span class="story-reader-author">Poem Guide • Nature Gifts &amp; Rhymes</span>
+          </div>
+          <div class="poem-stanzas">
+            <div class="poem-stanza">🍎 <strong>1 tall tree:</strong> grows fresh <span class="vocab-hl">fruit</span> for you and me.</div>
+            <div class="poem-stanza">🐦 <strong>2 tall trees:</strong> make a cozy <span class="vocab-hl">home</span> for birds and bees.</div>
+            <div class="poem-stanza">🌬️ <strong>3 tall trees:</strong> clean the <span class="vocab-hl">air</span> that we all <span class="vocab-hl">breathe</span>.</div>
+            <div class="poem-stanza">☀️ <strong>4 tall trees:</strong> give us <span class="vocab-hl">shade</span> from the hot sun.</div>
+            <div class="poem-stanza">🍃 <strong>5 tall trees:</strong> whisper softly in the cool <span class="vocab-hl">breeze</span>.</div>
+          </div>
+          <p><strong>Key Rhyming Words:</strong> <span class="rhyme-hl">tree</span> / <span class="rhyme-hl">me</span> • <span class="rhyme-hl">trees</span> / <span class="rhyme-hl">bees</span> / <span class="rhyme-hl">ease</span> / <span class="rhyme-hl">breeze</span></p>
+          <div style="text-align:right;">
+            <button class="btn-listen-story" onclick="speakPrompt(this, 'One tall tree grows fresh fruit. Two tall trees make a home for birds and bees. Three tall trees clean the air that we all breathe. Four tall trees shade us from the sun with ease. Five tall trees whisper secrets in the breeze.')">🎧 Listen to Poem Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-panel" id="panel-seed">
+        <div class="story-reader-card poem-theme">
+          <div class="story-reader-header">
+            <h3 class="story-reader-title">🌱 All I Need</h3>
+            <span class="story-reader-author">Poem Guide • Growing Plants</span>
+          </div>
+          <p>A young gardener dreams of planting a tiny <span class="vocab-hl">seed</span> and helping it <span class="vocab-hl">grow</span> into a healthy plant. All the seed needs is a little <span class="vocab-hl">soil</span> inside a <span class="vocab-hl">red pot</span>, plus fresh <span class="vocab-hl">water</span>, warm <span class="vocab-hl">sun</span>, and a little bit of <span class="vocab-hl">luck</span>!</p>
+          <p><strong>Key Rhyming Words:</strong> <span class="rhyme-hl">need</span> • <span class="rhyme-hl">seed</span></p>
+          <div style="text-align:right;">
+            <button class="btn-listen-story" onclick="speakPrompt(this, 'To help a little seed grow, all you need is a little soil in a red pot, water, sun, and a little luck! Rhyming words: need and seed.')">🎧 Listen to Poem Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="container-s5-poems" class="item-list"></div>
+    </div>
+
+    <!-- Act 4: Rhyme Time with Brightney -->
+    <div class="card">
+      <div class="card-banner">
+        <span class="card-badge" style="background:#ec4899;">4</span>
+        <h2 class="card-title">Rhyme Time with Brightney!</h2>
+        <span class="card-hint">Tap the word that sounds the same at the end!</span>
+      </div>
+      <div id="container-s5-rhymes" class="item-list"></div>
+    </div>
+  </section>
+
+  <!-- STAGE 6: GRAND CHAMPION EXAM -->
+  <section class="stage-view" id="stage-6">
     <div class="rule-pill" style="background:#ecfdf5; border-color:#10b981; color:#065f46;">
       🏆 <strong>Grand Champion Exam:</strong> Show Miss Vane & Miss Ani everything you know!
     </div>
@@ -1710,15 +2036,15 @@
       <div id="container-s5-trivia" class="item-list"></div>
     </div>
 
-    <!-- Stage 5 Progress Card & Unlockable Diploma Trigger -->
+    <!-- Stage 6 Progress Card & Unlockable Diploma Trigger -->
     <div class="card" id="stage5-diploma-locked" style="text-align:center; padding: 22px 16px; background: #f8fafc; border: 2.5px dashed #cbd5e1; border-radius: 18px;">
       <div style="font-size:2.2rem; margin-bottom:4px;">🔒 🏆</div>
       <h3 style="margin:4px 0; color:#334155; font-size:1.2rem;">Official Diploma from Miss Vane & Miss Ani</h3>
       <p style="margin:6px 0; font-size:0.92rem; color:#64748b;" id="diploma-status-hint">
-        Complete all exercises across the 5 stages to unlock your fullscreen superstar diploma with Dandy!
+        Complete all exercises across all 6 stages to unlock your fullscreen superstar diploma with Dandy!
       </p>
       <div style="margin-top:10px; display:inline-flex; align-items:center; gap:8px; background:#e0f2fe; border:1.5px solid #7dd3fc; color:#0369a1; padding:6px 16px; border-radius:20px; font-weight:800; font-size:0.92rem;" id="diploma-progress-badge">
-        🎯 Progress: 0 of 75 exercises completed
+        🎯 Progress: 0 of 91 exercises completed
       </div>
     </div>
 
@@ -1929,6 +2255,51 @@
       { prompt: "Every day, Dandy (opens / is opening) his shop at 9:00 AM.", correct: "opens", wrong: ["is opening"] },
       { prompt: "Right now, Sofía (reads / is reading) an exciting story.", correct: "is reading", wrong: ["reads"] }
     ],
+    s5_familySchool: [
+      { prompt: "In 'Timmy's Family', where is Timmy staying?", correct: "At his aunt and uncle's house", wrong: ["At his school", "At a hotel"], sentence: "Timmy is staying at his aunt and uncle's house." },
+      { prompt: "Why can't Timmy sleep at bedtime?", correct: "He misses his mom, dad, sister and brother", wrong: ["He wants to play video games", "He is hungry for pizza"], sentence: "Timmy can't sleep because he misses his mom, dad, sister and brother." },
+      { prompt: "In 'Timmy's Family', what is Grandma's idea to help Timmy sleep?", correct: "Some warm milk", wrong: ["Some cold juice", "A big sandwich"], sentence: "Grandma's idea is some warm milk." },
+      { prompt: "What is Aunt Emma's idea to help Timmy?", correct: "Some soft music", wrong: ["A loud drum", "A bike ride"], sentence: "Aunt Emma's idea is some soft music." },
+      { prompt: "What is Timmy's cousin's idea?", correct: "A bath", wrong: ["A picnic", "A story book"], sentence: "Timmy's cousin suggests a bath." },
+      { prompt: "How does Uncle Bob finally help Timmy fall asleep?", correct: "He draws family faces on Timmy's fingers", wrong: ["He buys a new bicycle", "He bakes a chocolate cake"], sentence: "Uncle Bob draws family faces on Timmy's fingers." },
+      { prompt: "What toy is in bed with Timmy?", correct: "His toy tiger", wrong: ["His toy robot", "His toy dinosaur"], sentence: "Timmy is in bed with his toy tiger." },
+      { prompt: "In 'New Friends at School', what does Chen bring for lunch?", correct: "Fried rice", wrong: ["Pizza", "Hamburgers"], sentence: "Chen brings fried rice for lunch." },
+      { prompt: "In 'New Friends at School', where is Ivan from?", correct: "Russia", wrong: ["China", "Spain"], sentence: "Ivan is from Russia and brings delicious Russian snacks." },
+      { prompt: "What game do the classmates play in the playground after lunch?", correct: "Hide-and-seek", wrong: ["Basketball", "Tennis"], sentence: "After lunch, they play hide-and-seek in the playground." },
+      { prompt: "On Day 4 of 'New Friends at School', whose birthday party is it?", correct: "Mateo's birthday party", wrong: ["Timmy's birthday party", "Ivan's birthday party"], sentence: "On Day 4, everybody goes to Mateo's birthday party." }
+    ],
+    s5_hare: [
+      { prompt: "In 'The Hare with Many Friends', what animal is Henrietta?", correct: "A hare", wrong: ["A horse", "A goat"], sentence: "Henrietta is a friendly hare." },
+      { prompt: "Who is chasing Henrietta across the field?", correct: "The hounds", wrong: ["The birds", "The cows"], sentence: "The hounds are chasing Henrietta!" },
+      { prompt: "Why doesn't the horse help Henrietta?", correct: "He is busy working on the farm", wrong: ["He is sleeping in bed", "He is swimming in the river"], sentence: "The horse is busy working on the farm today." },
+      { prompt: "What excuse does the goat give Henrietta?", correct: "It is lunchtime", wrong: ["It is bedtime", "It is raining"], sentence: "The goat says it is lunchtime and tells her to ask the ram." },
+      { prompt: "Why does the ram run away fast?", correct: "He is scared of the hounds, too", wrong: ["He wants to eat grass", "He is late for school"], sentence: "The ram is scared of the hounds, too!" },
+      { prompt: "Why can't the calf help Henrietta?", correct: "He is very young", wrong: ["He is too tall", "He is flying"], sentence: "The calf says he is very young and cannot help." },
+      { prompt: "Which animal is a true good friend and saves Henrietta?", correct: "The chipmunk", wrong: ["The horse", "The ram"], sentence: "The little chipmunk is a true good friend and saves Henrietta!" },
+      { prompt: "Where do Henrietta and the chipmunk hide from the hounds?", correct: "Down inside a hole", wrong: ["Up in a tall tree", "Behind a red car"], sentence: "Henrietta and the chipmunk go down inside the hole." }
+    ],
+    s5_poems: [
+      { prompt: "In 'Mrs. Bee', what is Mrs. Bee collecting from the flowers?", correct: "Nectar", wrong: ["Milk", "Soil"], sentence: "Mrs. Bee is collecting nectar from the flowers." },
+      { prompt: "Where does Mrs. Bee keep her sweet honey?", correct: "In her hive up in the tree", wrong: ["Under the wooden table", "Inside a red pot"], sentence: "Mrs. Bee keeps her honey in her hive up in the tree." },
+      { prompt: "What does Mrs. Bee warn if you try to take her honey?", correct: "She will sting you", wrong: ["She will dance", "She will give you milk"], sentence: "Mrs. Bee says she will sting if you take her honey." },
+      { prompt: "In 'Cows Can't Dance', what CAN cows do?", correct: "Walk, run, prance, moo and give milk", wrong: ["Fly and sing in trees", "Dance the tango"], sentence: "Cows can walk, run, prance, moo, munch on plants, and give milk." },
+      { prompt: "In 'Cows Can't Dance', what CAN'T cows do?", correct: "Dance", wrong: ["Moo", "Walk"], sentence: "Cows can do many things, but cows can't dance!" },
+      { prompt: "In 'Five Tall Trees', what does ONE tall tree grow?", correct: "Fresh fruit", wrong: ["Warm milk", "Fried rice"], sentence: "One tall tree grows fresh fruit for you and me." },
+      { prompt: "What do TWO tall trees make?", correct: "A home for birds and bees", wrong: ["A school playground", "A birthday cake"], sentence: "Two tall trees make a home for birds and bees." },
+      { prompt: "What do THREE tall trees do?", correct: "Clean the air that we all breathe", wrong: ["Paint colorful pictures", "Drive cars on the road"], sentence: "Three tall trees clean the air that we all breathe." },
+      { prompt: "What do FOUR tall trees give us from the sun?", correct: "Shade", wrong: ["Honey", "Water"], sentence: "Four tall trees shade us from the sun with ease." },
+      { prompt: "In 'All I Need', what does a seed need to grow in the red pot?", correct: "Soil, water, sun and a little luck", wrong: ["Milk, cheese and bread", "Pencils, a ruler and books"], sentence: "A seed needs soil in a red pot, water, sun, and a little luck to grow!" }
+    ],
+    s5_rhymes: [
+      { prompt: "🎵 Which word rhymes with 'Bee'?", correct: "tree", wrong: ["hive", "cow"], sentence: "Bee rhymes with tree!" },
+      { prompt: "🎵 Which word rhymes with 'me'?", correct: "see", wrong: ["milk", "sun"], sentence: "Me rhymes with see!" },
+      { prompt: "🎵 Which word rhymes with 'dance'?", correct: "chance", wrong: ["walk", "milk"], sentence: "Dance rhymes with chance!" },
+      { prompt: "🎵 Which word rhymes with 'prance'?", correct: "dance", wrong: ["run", "moo"], sentence: "Prance rhymes with dance!" },
+      { prompt: "🎵 Which word rhymes with 'trees'?", correct: "bees", wrong: ["air", "sun"], sentence: "Trees rhymes with bees!" },
+      { prompt: "🎵 Which word rhymes with 'breeze'?", correct: "trees", wrong: ["fruit", "bird"], sentence: "Breeze rhymes with trees!" },
+      { prompt: "🎵 Which word rhymes with 'ease'?", correct: "breeze", wrong: ["shade", "home"], sentence: "Ease rhymes with breeze!" },
+      { prompt: "🎵 Which word rhymes with 'need'?", correct: "seed", wrong: ["pot", "soil"], sentence: "Need rhymes with seed!" }
+    ],
     s5_story: [
       { prompt: "Where are they having a picnic?", correct: "In the nature park", wrong: ["In the library", "At school"], sentence: "They are having a picnic in the nature park." },
       { prompt: "How many tall green trees are there?", correct: "Five", wrong: ["Three", "Four"], sentence: "There are five tall green trees in the park." },
@@ -1942,11 +2313,13 @@
       { prompt: "Water, juice and milk are...", correct: "uncountable nouns", wrong: ["countable nouns", "prepositions"], sentence: "Water, juice and milk are uncountable nouns." },
       { prompt: "Apples, bananas and cookies are...", correct: "countable nouns", wrong: ["uncountable nouns", "verbs"], sentence: "Apples, bananas and cookies are countable nouns." },
       { prompt: "There isn't ______ milk in the glass.", correct: "any", wrong: ["some", "a"], sentence: "There isn't any milk in the glass." },
-      { prompt: "Is there a cinema in Gardenview Town?", correct: "Yes, there is.", wrong: ["Yes, there are.", "No, there isn't."], sentence: "Is there a cinema in Gardenview Town? Yes, there is." },
+      { prompt: "Is there a hospital in Gardenview Town?", correct: "Yes, there is.", wrong: ["Yes, there are.", "No, there isn't."], sentence: "Is there a hospital in Gardenview Town? Yes, there is." },
       { prompt: "Flutter can fly high, but she ______ dive in the sea.", correct: "can't", wrong: ["can", "isn't"], sentence: "Flutter can fly high, but she can't dive in the sea." },
-      { prompt: "Cows ______ dance the tango, but they can walk.", correct: "can't", wrong: ["can", "are"], sentence: "Cows can't dance the tango, but they can walk." },
+      { prompt: "Cows ______ dance, but they can walk and run.", correct: "can't", wrong: ["can", "are"], sentence: "Cows can't dance, but they can walk and run." },
       { prompt: "Look! Poppy ______ a storybook right now.", correct: "is reading", wrong: ["reads", "read"], sentence: "Look! Poppy is reading a storybook right now." },
       { prompt: "Timmy ______ his teeth every morning.", correct: "brushes", wrong: ["brush", "is brushing"], sentence: "Timmy brushes his teeth every morning." },
+      { prompt: "In 'The Hare with Many Friends', who helps Henrietta escape?", correct: "The chipmunk", wrong: ["The horse", "The goat"], sentence: "The little chipmunk helps Henrietta escape." },
+      { prompt: "What do three tall trees clean for us?", correct: "The air we breathe", wrong: ["The red pot", "The school bus"], sentence: "Three tall trees clean the air that we all breathe." },
       { prompt: "Number 8 in English is written:", correct: "eight", wrong: ["eigh", "eigt"], sentence: "Number eight is written E-I-G-H-T." },
       { prompt: "Number 12 in English is written:", correct: "twelve", wrong: ["twelv", "twelf"], sentence: "Number twelve is written T-W-E-L-V-E." },
       { prompt: "Number 20 in English is written:", correct: "twenty", wrong: ["twente", "twenti"], sentence: "Number twenty is written T-W-E-N-T-Y." },
@@ -2275,6 +2648,11 @@
     renderQuestionGroup("container-s4-continuous", QUESTION_BANK.s4_continuous, 4);
     renderQuestionGroup("container-s4-routine", QUESTION_BANK.s4_routine, 4);
     renderSentenceBuilder();
+
+    renderQuestionGroup("container-s5-family-school", QUESTION_BANK.s5_familySchool, 5);
+    renderQuestionGroup("container-s5-hare", QUESTION_BANK.s5_hare, 4);
+    renderQuestionGroup("container-s5-poems", QUESTION_BANK.s5_poems, 5);
+    renderQuestionGroup("container-s5-rhymes", QUESTION_BANK.s5_rhymes, 4);
 
     renderQuestionGroup("container-s5-story", QUESTION_BANK.s5_story, 4);
     renderQuestionGroup("container-s5-trivia", QUESTION_BANK.s5_trivia, 6);
@@ -2624,7 +3002,7 @@
     const scorePts = document.getElementById('celebration-score-pts');
     const scoreTotal = document.getElementById('celebration-score-total');
     if (scorePts) scorePts.innerText = completed || score;
-    if (scoreTotal) scoreTotal.innerText = total || 75;
+    if (scoreTotal) scoreTotal.innerText = total || 91;
 
     modal.classList.add('show');
     playFanfare();
@@ -2644,7 +3022,24 @@
   window.openCelebrationModal = openCelebrationModal;
   window.closeCelebrationModal = closeCelebrationModal;
 
+  // Story & Poem Book Panel Switcher
+  function switchBookPanel(groupName, panelId, btn) {
+    const tabGroup = document.querySelector(`.book-tabs[data-group="${groupName}"]`);
+    if (tabGroup) {
+      tabGroup.querySelectorAll('.book-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const card = tabGroup.closest('.card');
+      if (card) {
+        card.querySelectorAll('.book-panel').forEach(p => p.classList.remove('active'));
+      }
+    }
+    const target = document.getElementById(panelId);
+    if (target) target.classList.add('active');
+    playTone(523.25, 'sine', 0.08, 0);
+  }
+
   // Stage Switcher
+  const TOTAL_STAGES = 6;
   let currentStage = 1;
   function switchStage(stageNum) {
     currentStage = stageNum;
@@ -2662,7 +3057,7 @@
 
     document.getElementById('btn-prev').style.visibility = (stageNum === 1) ? 'hidden' : 'visible';
     const nextBtn = document.getElementById('btn-next');
-    if (stageNum === 5) {
+    if (stageNum === TOTAL_STAGES) {
       nextBtn.innerText = '🏆 Finish!';
       nextBtn.onclick = () => {
         const { total, completed } = getExerciseCounts();
@@ -2682,7 +3077,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function nextStage() { if (currentStage < 5) switchStage(currentStage + 1); }
+  function nextStage() { if (currentStage < TOTAL_STAGES) switchStage(currentStage + 1); }
   function prevStage() { if (currentStage > 1) switchStage(currentStage - 1); }
 
   // Init

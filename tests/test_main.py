@@ -15,6 +15,11 @@ def test_home_page():
     assert "SENTENCE_BUILDER_ITEMS" in response.text
     assert "s2_questionsShortAnswers" in response.text
     assert "BEHIND" in response.text
+    assert "container-s5-family-school" in response.text
+    assert "container-s5-hare" in response.text
+    assert "container-s5-poems" in response.text
+    assert "container-s5-rhymes" in response.text
+    assert 'id="stage-6"' in response.text
 
 
 def test_health_check():
@@ -31,6 +36,12 @@ def test_pdf_endpoint():
     assert response.headers["content-type"] == "application/pdf"
 
 
+def test_stories_pdf_endpoint():
+    response = client.get("/stories-pdf")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+
+
 def test_static_assets():
     for toon in [
         "dandy.png",
@@ -40,6 +51,7 @@ def test_static_assets():
         "sprout.png",
         "astro.png",
         "boxten.png",
+        "brightney.png",
         "goob.png",
         "cosmo.png",
         "shrimpo.png",
